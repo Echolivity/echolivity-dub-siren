@@ -1,0 +1,119 @@
+ECHOLIVITY DUB SIREN - offline reference-model test report
+Model: dub_siren.genexpr transpiled to JavaScript (NOT gen~/Max).
+Date: 2026-11-14T19:10:49.335Z
+
+## T1 Pitch accuracy (manual mode, sine, no wobble/sweep/drive)
+PASS  44100 Hz: PITCH 440 -> 440.00 Hz; KEY note 72 -> 880.00 Hz (expect 880); OCT +2 -> 1760.00 Hz (expect 1760)
+PASS  48000 Hz: PITCH 440 -> 440.00 Hz; KEY note 72 -> 880.01 Hz (expect 880); OCT +2 -> 1759.99 Hz (expect 1760)
+PASS  88200 Hz: PITCH 440 -> 440.00 Hz; KEY note 72 -> 880.00 Hz (expect 880); OCT +2 -> 1760.00 Hz (expect 1760)
+PASS  96000 Hz: PITCH 440 -> 440.00 Hz; KEY note 72 -> 880.00 Hz (expect 880); OCT +2 -> 1760.01 Hz (expect 1760)
+
+## T2 Factory presets x sample rates (gate 0.05-3.0 s, release, 6 s total)
+PASS  Classic Tubby Siren      44100  peak -9.9 dBFS  rms(on) -14.6 dBFS  DC -6.4e-6  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 1.00
+PASS  Classic Tubby Siren      48000  peak -9.8 dBFS  rms(on) -14.6 dBFS  DC -6.0e-6  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 1.00
+PASS  Classic Tubby Siren      88200  peak -9.8 dBFS  rms(on) -14.6 dBFS  DC -3.5e-6  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 1.00
+PASS  Classic Tubby Siren      96000  peak -9.8 dBFS  rms(on) -14.6 dBFS  DC -3.2e-6  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 0.99
+PASS  Scientist Rising Siren   44100  peak -10.6 dBFS  rms(on) -20.7 dBFS  DC -1.1e-6  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 1.02
+PASS  Scientist Rising Siren   48000  peak -10.6 dBFS  rms(on) -20.7 dBFS  DC -8.7e-7  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 1.02
+PASS  Scientist Rising Siren   88200  peak -10.6 dBFS  rms(on) -20.5 dBFS  DC -2.2e-7  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 1.02
+PASS  Scientist Rising Siren   96000  peak -10.6 dBFS  rms(on) -20.5 dBFS  DC 2.0e-8  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 1.02
+PASS  Falling Warning          44100  peak -10.5 dBFS  rms(on) -13.9 dBFS  DC -5.7e-6  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 1.46
+PASS  Falling Warning          48000  peak -10.5 dBFS  rms(on) -13.9 dBFS  DC -5.4e-6  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 1.43
+PASS  Falling Warning          88200  peak -10.5 dBFS  rms(on) -13.9 dBFS  DC -2.9e-6  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 1.46
+PASS  Falling Warning          96000  peak -10.5 dBFS  rms(on) -13.9 dBFS  DC -2.6e-6  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 1.47
+PASS  Deep Sub Siren           44100  peak -4.1 dBFS  rms(on) -9.0 dBFS  DC 5.7e-5  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 0.62
+PASS  Deep Sub Siren           48000  peak -4.1 dBFS  rms(on) -9.0 dBFS  DC 5.7e-5  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 0.62
+PASS  Deep Sub Siren           88200  peak -4.1 dBFS  rms(on) -9.0 dBFS  DC 4.3e-5  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 0.62
+PASS  Deep Sub Siren           96000  peak -4.0 dBFS  rms(on) -9.0 dBFS  DC 4.0e-5  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 0.62
+PASS  Square Wave Alarm        44100  peak -8.1 dBFS  rms(on) -8.6 dBFS  DC -4.0e-6  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 1.00
+PASS  Square Wave Alarm        48000  peak -8.1 dBFS  rms(on) -8.6 dBFS  DC -3.5e-6  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 1.00
+PASS  Square Wave Alarm        88200  peak -8.1 dBFS  rms(on) -8.6 dBFS  DC -6.0e-7  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 1.00
+PASS  Square Wave Alarm        96000  peak -8.1 dBFS  rms(on) -8.6 dBFS  DC -1.7e-7  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 1.00
+PASS  Dub Noise Sweep          44100  peak -7.7 dBFS  rms(on) -15.8 dBFS  DC 3.0e-6  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 0.34
+PASS  Dub Noise Sweep          48000  peak -7.8 dBFS  rms(on) -16.2 dBFS  DC -2.9e-5  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 0.33
+PASS  Dub Noise Sweep          88200  peak -8.0 dBFS  rms(on) -16.8 dBFS  DC -4.8e-6  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 0.29
+PASS  Dub Noise Sweep          96000  peak -7.9 dBFS  rms(on) -17.1 dBFS  DC -2.8e-6  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 0.26
+PASS  Twin Oscillator          44100  peak -9.8 dBFS  rms(on) -15.7 dBFS  DC -5.4e-6  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 0.83
+PASS  Twin Oscillator          48000  peak -9.8 dBFS  rms(on) -15.7 dBFS  DC -5.5e-6  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 1.04
+PASS  Twin Oscillator          88200  peak -9.8 dBFS  rms(on) -15.7 dBFS  DC -3.7e-6  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 1.22
+PASS  Twin Oscillator          96000  peak -9.8 dBFS  rms(on) -15.7 dBFS  DC -3.2e-6  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 1.00
+PASS  Unstable Analog          44100  peak -8.0 dBFS  rms(on) -10.5 dBFS  DC -5.8e-4  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 0.85
+PASS  Unstable Analog          48000  peak -7.8 dBFS  rms(on) -10.3 dBFS  DC -5.3e-4  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 0.60
+PASS  Unstable Analog          88200  peak -7.6 dBFS  rms(on) -10.2 dBFS  DC -3.5e-4  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 0.37
+PASS  Unstable Analog          96000  peak -7.8 dBFS  rms(on) -10.6 dBFS  DC -5.4e-5  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 0.56
+PASS  Rhythmic Siren           44100  peak -8.6 dBFS  rms(on) -12.3 dBFS  DC -7.6e-6  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 0.67
+PASS  Rhythmic Siren           48000  peak -8.6 dBFS  rms(on) -12.3 dBFS  DC -4.9e-6  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 0.60
+PASS  Rhythmic Siren           88200  peak -8.6 dBFS  rms(on) -12.3 dBFS  DC -1.9e-6  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 0.67
+PASS  Rhythmic Siren           96000  peak -8.6 dBFS  rms(on) -12.3 dBFS  DC 6.8e-7  NaN 0  tail -Infinity dBFS  edge/sustain d2 ratio 0.70
+PASS  Atmospheric Dub Drone    44100  peak -10.6 dBFS  rms(on) -18.7 dBFS  DC 3.1e-5  NaN 0  tail -11.8 dBFS  edge/sustain d2 ratio 0.87
+PASS  Atmospheric Dub Drone    48000  peak -10.6 dBFS  rms(on) -18.6 dBFS  DC -3.4e-5  NaN 0  tail -12.5 dBFS  edge/sustain d2 ratio 1.01
+PASS  Atmospheric Dub Drone    88200  peak -10.6 dBFS  rms(on) -18.7 dBFS  DC -9.1e-6  NaN 0  tail -12.9 dBFS  edge/sustain d2 ratio 1.13
+PASS  Atmospheric Dub Drone    96000  peak -10.6 dBFS  rms(on) -18.6 dBFS  DC -2.7e-5  NaN 0  tail -12.4 dBFS  edge/sustain d2 ratio 0.90
+
+## T3 Worst-case stress: feedback 100, resonance 100, drive 100, hard dist, all engines 100, depth 48, wobble 100, +6 dB level (10 s)
+PASS  44100 Hz filter mode 0 fb-time 1 ms: peak -0.3 dBFS, DC -1.4e-4, NaN 0
+PASS  44100 Hz filter mode 0 fb-time 12 ms: peak -0.3 dBFS, DC -1.1e-3, NaN 0
+PASS  44100 Hz filter mode 0 fb-time 60 ms: peak -0.3 dBFS, DC -7.5e-4, NaN 0
+PASS  44100 Hz filter mode 1 fb-time 1 ms: peak -0.3 dBFS, DC 1.1e-3, NaN 0
+PASS  44100 Hz filter mode 1 fb-time 12 ms: peak -0.3 dBFS, DC 5.4e-4, NaN 0
+PASS  44100 Hz filter mode 1 fb-time 60 ms: peak -0.3 dBFS, DC 8.9e-4, NaN 0
+PASS  44100 Hz filter mode 2 fb-time 1 ms: peak -0.3 dBFS, DC 2.2e-4, NaN 0
+PASS  44100 Hz filter mode 2 fb-time 12 ms: peak -0.3 dBFS, DC -1.1e-4, NaN 0
+PASS  44100 Hz filter mode 2 fb-time 60 ms: peak -0.3 dBFS, DC 1.8e-4, NaN 0
+PASS  48000 Hz filter mode 0 fb-time 1 ms: peak -0.3 dBFS, DC -3.6e-4, NaN 0
+PASS  48000 Hz filter mode 0 fb-time 12 ms: peak -0.3 dBFS, DC -4.7e-4, NaN 0
+PASS  48000 Hz filter mode 0 fb-time 60 ms: peak -0.3 dBFS, DC -2.2e-4, NaN 0
+PASS  48000 Hz filter mode 1 fb-time 1 ms: peak -0.3 dBFS, DC 2.4e-5, NaN 0
+PASS  48000 Hz filter mode 1 fb-time 12 ms: peak -0.3 dBFS, DC 1.8e-3, NaN 0
+PASS  48000 Hz filter mode 1 fb-time 60 ms: peak -0.3 dBFS, DC 4.7e-4, NaN 0
+PASS  48000 Hz filter mode 2 fb-time 1 ms: peak -0.3 dBFS, DC -2.0e-4, NaN 0
+PASS  48000 Hz filter mode 2 fb-time 12 ms: peak -0.3 dBFS, DC 2.8e-4, NaN 0
+PASS  48000 Hz filter mode 2 fb-time 60 ms: peak -0.3 dBFS, DC 2.0e-4, NaN 0
+PASS  88200 Hz filter mode 0 fb-time 1 ms: peak -0.3 dBFS, DC -7.3e-4, NaN 0
+PASS  88200 Hz filter mode 0 fb-time 12 ms: peak -0.3 dBFS, DC -1.8e-3, NaN 0
+PASS  88200 Hz filter mode 0 fb-time 60 ms: peak -0.3 dBFS, DC -1.0e-3, NaN 0
+PASS  88200 Hz filter mode 1 fb-time 1 ms: peak -0.3 dBFS, DC 2.0e-3, NaN 0
+PASS  88200 Hz filter mode 1 fb-time 12 ms: peak -0.3 dBFS, DC 1.8e-3, NaN 0
+PASS  88200 Hz filter mode 1 fb-time 60 ms: peak -0.3 dBFS, DC 1.9e-3, NaN 0
+PASS  88200 Hz filter mode 2 fb-time 1 ms: peak -0.3 dBFS, DC 4.8e-4, NaN 0
+PASS  88200 Hz filter mode 2 fb-time 12 ms: peak -0.3 dBFS, DC 1.0e-4, NaN 0
+PASS  88200 Hz filter mode 2 fb-time 60 ms: peak -0.3 dBFS, DC 3.2e-4, NaN 0
+PASS  96000 Hz filter mode 0 fb-time 1 ms: peak -0.3 dBFS, DC -1.4e-3, NaN 0
+PASS  96000 Hz filter mode 0 fb-time 12 ms: peak -0.3 dBFS, DC -8.5e-4, NaN 0
+PASS  96000 Hz filter mode 0 fb-time 60 ms: peak -0.3 dBFS, DC -7.5e-4, NaN 0
+PASS  96000 Hz filter mode 1 fb-time 1 ms: peak -0.3 dBFS, DC 3.6e-5, NaN 0
+PASS  96000 Hz filter mode 1 fb-time 12 ms: peak -0.3 dBFS, DC 2.0e-3, NaN 0
+PASS  96000 Hz filter mode 1 fb-time 60 ms: peak -0.3 dBFS, DC 1.8e-3, NaN 0
+PASS  96000 Hz filter mode 2 fb-time 1 ms: peak -0.3 dBFS, DC -2.9e-4, NaN 0
+PASS  96000 Hz filter mode 2 fb-time 12 ms: peak -0.3 dBFS, DC -2.0e-4, NaN 0
+PASS  96000 Hz filter mode 2 fb-time 60 ms: peak -0.3 dBFS, DC 2.5e-4, NaN 0
+
+## T4 Feedback injection bound: max(|xin - pre|) must be <= 0.97 for any setting
+PASS  max injected feedback = 0.9700 (bound 0.97)
+
+## T5 Automation storm: every parameter jumps to a random value every 10 ms for 20 s while sustained
+PASS  44100 Hz: peak -0.4 dBFS, DC 9.0e-5, NaN 0
+PASS  96000 Hz: peak -0.3 dBFS, DC -9.9e-5, NaN 0
+
+## T6 Large instantaneous control jumps are slewed (no step discontinuity in pitch)
+PASS  PITCH 200 -> 3000 Hz jump: largest per-sample pitch step 0.122 semitones (8 ms glide)
+
+## T7 Gate release: output decays to silence after release (no stuck voice)
+PASS  mode manual: peak 2 s after note-off -Infinity dBFS
+PASS  mode auto: peak 2 s after note-off -Infinity dBFS
+PASS  mode one-shot: peak 2 s after note-off -Infinity dBFS
+PASS  mode random: peak 2 s after note-off -Infinity dBFS
+PASS  mode rhythmic: peak 2 s after note-off -Infinity dBFS
+
+## T8 Host-tempo sync: rhythmic mode chop period
+PASS  120 BPM div index 4: measured period 0.25000 s, expected 0.25000 s
+PASS  90 BPM div index 6: measured period 0.66667 s, expected 0.66667 s
+PASS  174 BPM div index 2: measured period 0.08621 s, expected 0.08621 s
+
+## T9 Wobble random-drift sources are approximately unit RMS
+PASS  RMS dr1 0.99, dr2 0.98, dr3 1.01 (target ~1; 60 s sample)
+
+## T10 Relative cost of the reference model (JavaScript, not gen~)
+INFO  10 s of audio rendered in 1357 ms (13.57 % of real time, single JS thread). gen~ compiles to native code; real CPU must be measured in Live.
+
+SUMMARY: all checks passed

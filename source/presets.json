@@ -1,0 +1,206 @@
+{
+ "_note": "Factory presets. Only values that differ from the device defaults are listed; recall sets every sound parameter (unlisted = default). Recall never changes ON/latch, KEY, VEL, sends or FIRE.",
+ "presets": [
+  {
+   "name": "Classic Tubby Siren",
+   "p": {
+    "p_mode": 1,
+    "p_shape": 2,
+    "p_pitch": 620,
+    "p_sweep": 70,
+    "p_depth": 14,
+    "p_rate": 1.6,
+    "p_wave": 1.2,
+    "p_wobble": 6,
+    "p_cutoff": 7000,
+    "p_res": 15,
+    "p_drive": 20,
+    "p_atk": 8,
+    "p_rel": 300,
+    "p_glide": 5,
+    "p_slide": 0
+   }
+  },
+  {
+   "name": "Scientist Rising Siren",
+   "p": {
+    "p_mode": 2,
+    "p_shape": 5,
+    "p_pitch": 260,
+    "p_sweep": 100,
+    "p_depth": 36,
+    "p_rate": 0.35,
+    "p_wave": 2.3,
+    "p_cutoff": 3500,
+    "p_ftrk": 60,
+    "p_res": 35,
+    "p_drive": 18,
+    "p_rel": 900
+   }
+  },
+  {
+   "name": "Falling Warning",
+   "p": {
+    "p_mode": 2,
+    "p_shape": 2,
+    "p_pitch": 1400,
+    "p_sweep": -100,
+    "p_depth": 24,
+    "p_rate": 0.5,
+    "p_wave": 0.6,
+    "p_drive": 10,
+    "p_rel": 600,
+    "p_glide": 3,
+    "p_slide": 2
+   }
+  },
+  {
+   "name": "Deep Sub Siren",
+   "p": {
+    "p_mode": 1,
+    "p_shape": 0,
+    "p_pitch": 160,
+    "p_sweep": 50,
+    "p_depth": 12,
+    "p_rate": 0.4,
+    "p_wave": 0.3,
+    "p_alvl": 70,
+    "p_dlvl": 90,
+    "p_doct": 0,
+    "p_dsat": 35,
+    "p_cutoff": 1800,
+    "p_res": 10,
+    "p_drive": 20,
+    "p_rel": 500
+   }
+  },
+  {
+   "name": "Square Wave Alarm",
+   "p": {
+    "p_mode": 1,
+    "p_shape": 4,
+    "p_pitch": 880,
+    "p_sweep": 100,
+    "p_depth": 7,
+    "p_rate": 2.2,
+    "p_wave": 3,
+    "p_pw": 50,
+    "p_cutoff": 5200,
+    "p_res": 10,
+    "p_drive": 25,
+    "p_atk": 2,
+    "p_rel": 120
+   }
+  },
+  {
+   "name": "Dub Noise Sweep",
+   "p": {
+    "p_mode": 1,
+    "p_shape": 1,
+    "p_mix": 100,
+    "p_color": 40,
+    "p_bq": 94,
+    "p_bbal": 100,
+    "p_pitch": 300,
+    "p_sweep": 100,
+    "p_depth": 36,
+    "p_rate": 0.25,
+    "p_cutoff": 4000,
+    "p_fb": 25,
+    "p_fbt": 18,
+    "p_drive": 20,
+    "p_rel": 800,
+    "p_res": 30,
+    "p_ftrk": 100
+   }
+  },
+  {
+   "name": "Twin Oscillator",
+   "p": {
+    "p_mode": 1,
+    "p_shape": 0,
+    "p_alvl": 0,
+    "p_clvl": 100,
+    "p_cdet": 18,
+    "p_cint": 7,
+    "p_wave": 2,
+    "p_cw2": 1.5,
+    "p_cbal": 50,
+    "p_pitch": 520,
+    "p_sweep": 40,
+    "p_depth": 12,
+    "p_rate": 0.8,
+    "p_cutoff": 4500,
+    "p_res": 25
+   }
+  },
+  {
+   "name": "Unstable Analog",
+   "p": {
+    "p_mode": 3,
+    "p_pitch": 480,
+    "p_sweep": 60,
+    "p_depth": 10,
+    "p_rate": 1.5,
+    "p_wobble": 55,
+    "p_wave": 2.6,
+    "p_pw": 35,
+    "p_clvl": 40,
+    "p_cdet": 25,
+    "p_drive": 60,
+    "p_fb": 35,
+    "p_fbt": 7,
+    "p_res": 45,
+    "p_cutoff": 2600,
+    "p_ftrk": 40
+   }
+  },
+  {
+   "name": "Rhythmic Siren",
+   "p": {
+    "p_mode": 4,
+    "p_sync": 1,
+    "p_div": 4,
+    "p_shape": 2,
+    "p_pitch": 700,
+    "p_sweep": 80,
+    "p_depth": 12,
+    "p_wave": 2.8,
+    "p_atk": 2,
+    "p_rel": 25,
+    "p_cutoff": 6000,
+    "p_drive": 25
+   }
+  },
+  {
+   "name": "Atmospheric Dub Drone",
+   "p": {
+    "p_mode": 5,
+    "p_shape": 0,
+    "p_rate": 0.07,
+    "p_sweep": 30,
+    "p_depth": 5,
+    "p_wobble": 20,
+    "p_pitch": 110,
+    "p_wave": 0.8,
+    "p_alvl": 60,
+    "p_clvl": 70,
+    "p_cdet": 12,
+    "p_cint": 12,
+    "p_mix": 25,
+    "p_color": 90,
+    "p_bq": 70,
+    "p_bbal": 80,
+    "p_dlvl": 40,
+    "p_cutoff": 1400,
+    "p_res": 40,
+    "p_ftrk": 30,
+    "p_fb": 30,
+    "p_fbt": 35,
+    "p_level": -12,
+    "p_atk": 1500,
+    "p_rel": 3000
+   }
+  }
+ ]
+}
