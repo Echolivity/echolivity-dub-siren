@@ -39,7 +39,7 @@ This is not a one-shot sound effect or a preset player. **Echolivity Dub Siren i
 
 ### 1. Install
 
-**Preferred:** drag `Echolivity Dub Siren.amxd` onto a MIDI track in Ableton Live 12. It is an instrument and replaces the instrument currently on that track.
+**Preferred:** drag `Echolivity Dub Siren.amxd` onto a MIDI track in Ableton Live 12. It is an instrument and replaces the instrument currently on that track. Keep the `siren_*.png` panel images in the same folder as the .amxd (Freeze in Max stores them inside the device).
 
 **Fallback, if Live refuses the .amxd:**
 

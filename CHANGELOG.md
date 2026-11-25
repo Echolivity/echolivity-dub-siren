@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased (branch `hw-panel`) — hardware-replica panel, untested in Live
+- Black painted faceplate with the rasta stripe, plates and trigger-block bands painted in; every dial is an image knob (black, spun-aluminium cap) under the transparent live.dial graphics. Each dial's name and value keep its red / gold / green colour. Buttons, tabs, menus, meter, DSP, parameters and presets unchanged.
+- Images `siren_*.png` (1x and @2x) via `source/render_panel.py` and the shared `source/hwpanel.py`; they sit next to the device. `validation/panel_layout_mockup.png` is now simulated from the built patch.
+- Builder self-checks and the reference-model suite pass.
+
 ## 0.1.0 — 2026-11-14 (Stage A prototype)
 - gen~ DSP core with four engines:
   - A: classic morphing oscillator

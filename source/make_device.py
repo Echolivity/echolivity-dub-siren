@@ -120,12 +120,32 @@ INK = [0.95, 0.92, 0.82, 1.0]
 RASTA = [RED, GOLD, GREEN]
 
 
+# Hardware-replica panel (Echolivity family look): black painted faceplate with the rasta
+# stripe, plates and trigger bands painted in, image knobs under the transparent live.dial
+# graphics (names and values keep their rasta colours). Images: siren_*.png (1x, @2x) next to
+# the device, rendered by source/render_panel.py with the shared source/hwpanel.py.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import hwpanel  # noqa: E402
+SPEC = {"prefix": "siren_", "W": 1064, "H": 169, "screws": False, "texture": "painted", "knobs": {},
+        "knob_boxes": {}, "paint": [],
+        "finish": {"base": (16, 16, 13), "texture": "painted", "legend": (242, 235, 209)}}
+
+
 def panel(pres, color, rounded=0):
+    if any(b["box"]["maxclass"] in ("panel", "fpic") for b in boxes):
+        # everything after the full-size backing is painted into the faceplate image
+        SPEC["paint"].append((*pres, [round(c * 255) for c in color[:3]], rounded))
+        return None
     return box("panel", [1400, 40 + 4 * len(boxes), 100, 50], pres, bgcolor=color, mode=0, background=1,
                numinlets=1, numoutlets=0, border=0, rounded=rounded)
 
 
-panel([0, 0, W, H], BLACK)
+panel([0, 0, W, H], BLACK)      # fallback backing (covered by the faceplate image)
+comment("Panel images not found: keep the siren_*.png files next to the .amxd, or Freeze the device in Max.",
+        [300, 140, 600, 14], 8.0)
+boxes[-1]["box"]["background"] = 1
+box("fpic", [1400, 10, 120, 30], [0, 0, W, H], pic=hwpanel.image_name(SPEC, "faceplate"), autofit=0,
+    numinlets=1, numoutlets=0, background=1)
 # tricolour bands across the top of the panel
 for k, c in enumerate(RASTA):
     panel([124, 2 * k, W - 124, 2], c)
@@ -450,6 +470,37 @@ for b in boxes:
     elif mc == "live.meter~":
         bb.update(coldcolor=GREEN, warmcolor=GOLD, hotcolor=RED, overloadcolor=RED, offcolor=PLATE)
 
+# ------------------------------------------------------------------ hardware panel: image knobs
+def _knob_pass():
+    for b in list(boxes):
+        bb = b["box"]
+        if bb["maxclass"] != "live.dial":
+            continue
+        x, y, w, h = bb["presentation_rect"]
+        va = bb["saved_attribute_attributes"]["valueof"]
+        kb = int(max(22, min(w - 4, h - 24))) // 2 * 2
+        kind = f"k{kb}"
+        SPEC["knob_boxes"][kind] = kb
+        key = bb["varname"]
+        SPEC["knobs"][key] = {"cx": x + w / 2, "cy": y + h / 2 + 2, "kind": kind, "scale": "none"}
+        # dial name/value keep the dial's colour; knob graphics become transparent
+        col = bb.get("activedialcolor", INK)
+        for c in ("activedialcolor", "dialcolor", "needlecolor", "activeneedlecolor", "activefgdialcolor"):
+            bb[c] = hwpanel.CLEAR
+        bb["textcolor"] = col
+        bb["triangle"] = 0
+        pid = nid()
+        pic = {"box": {**hwpanel.fpic_box(pid, hwpanel.image_name(SPEC, "knob", key), hwpanel.rect(SPEC, "knob", key),
+                                          (1500, 40 + 26 * len(SPEC["knobs"])))}}
+        boxes.insert(boxes.index(b), pic)
+        fr = obj("expr " + hwpanel.knob_frame_expr(kb, va["parameter_mmin"], va["parameter_mmax"],
+                                                   va.get("parameter_exponent", 1.0)), 1560, 40 + 26 * len(SPEC["knobs"]), w=300)
+        of = obj("prepend offset 0", 1880, 40 + 26 * len(SPEC["knobs"]), w=110)
+        wire(bb["id"], 0, fr, 0); wire(fr, 0, of, 0); wire(of, 0, pid, 0)
+
+
+_knob_pass()
+
 # ------------------------------------------------------------------ assemble
 patcher = {
     "patcher": {
@@ -475,7 +526,10 @@ patcher = {
         "tags": "dub siren reggae sound-system echolivity",
         "boxes": boxes,
         "lines": lines,
-        "dependency_cache": [],
+        "dependency_cache": [{"name": n, "type": "PNG", "implicit": 1} for n in
+                             sorted({b["box"]["pic"] for b in boxes if b["box"]["maxclass"] == "fpic"})] +
+                            [{"name": n.replace(".png", "@2x.png"), "type": "PNG", "implicit": 1} for n in
+                             sorted({b["box"]["pic"] for b in boxes if b["box"]["maxclass"] == "fpic"})],
         "latency": 0,
         "is_mpe": 0,
         "minimum_live_version": "12.0",
