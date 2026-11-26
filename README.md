@@ -10,9 +10,9 @@
 
 ![Ableton Live 12](https://img.shields.io/badge/Ableton-Live%2012-1f1f1f?style=for-the-badge&logo=abletonlive&logoColor=white)
 ![Max for Live](https://img.shields.io/badge/MAX-FOR%20LIVE-202020?style=for-the-badge)
-![Stage A prototype](https://img.shields.io/badge/STAGE-A%20PROTOTYPE-c49b32?style=for-the-badge)
+![Stage B development](https://img.shields.io/badge/STAGE-B%20DEVELOPMENT-c49b32?style=for-the-badge)
 
-| 🟥 RED — TRIGGER | 🟨 GOLD — MODULATION | 🟩 GREEN — OUTPUT & SENDS |
+| 🟥 FIRE & DELAY SEND | 🟨 PITCH & SPRING SEND | 🟩 ON & FX SEND |
 |:---:|:---:|:---:|
 
 *A roots-minded performance instrument for siren calls, pitch dives, noise alarms, rhythmic chops and deep drones.*
@@ -21,9 +21,9 @@
 
 ---
 
-> **DEVELOPMENT BUILD · v0.1.0**
+> **DEVELOPMENT BUILD · v0.2.0 (Stage B)**
 >
-> The device has been reported to load and play in Ableton Live 12 (14 Nov 2026). The DSP reference model passes 93 offline checks. Full in-Live QA, musical validation and independent verification are still pending. See [Validation](#validation-status).
+> v0.1.0 was reported to load and play in Ableton Live 12 (14 Nov 2026). **v0.2.0 has not yet been loaded in Live.** It adds a redesigned two-page panel, an oversampled drive, bar-locked tempo sync, loudness-matched presets and a held-note fallback. The DSP reference model passes 104 offline checks and the MIDI note-stack wiring passes 8 event-level checks. Full in-Live QA, musical validation and independent verification are still pending. See [Validation](#validation-status).
 
 ## THE INSTRUMENT
 
@@ -32,8 +32,9 @@ This is not a one-shot sound effect or a preset player. **Echolivity Dub Siren i
 - **Four sound engines** — classic oscillator, tracking noise, dual oscillator and sub
 - **Six playing modes** — Manual, Auto Sweep, One-Shot, Random, Rhythmic and Drone
 - **Performance controls** — FIRE, latch, FLAM, RETRIG, slide and octave
-- **Tone shaping** — resonant filter, saturation, bounded feedback and wobble
+- **Tone shaping** — resonant filter, oversampled saturation, bounded feedback and wobble
 - **Dub routing** — control this track's A/B/C sends from the device
+- **Locks to the groove** — synced sweeps and rhythmic chops follow Live's bar line
 
 ## GET SOUNDING
 
@@ -59,16 +60,23 @@ Create three return tracks in Live:
 | **B** | Echolivity Fisher Spring Reverb |
 | **C** | Phaser, filter, tape or other FX |
 
-The device's **DLY>A / SPRG>B / FX>C** controls drive this track's own Send A/B/C knobs. The track needs all three return tracks for the complete routing setup.
+The device's **DELAY / SPRING / FX** send knobs drive this track's own Send A/B/C knobs. The track needs all three return tracks for the complete routing setup.
 
 ## PERFORMANCE PANEL
+
+The faceplate has three blocks. The **trigger station** on the left and the **sends and badge** on the right are always visible. The centre switches between two pages with the **PERFORM / ENGINE** selector at top right:
+
+- **PERFORM:** the hands-on controls. Big PITCH, SWEEP, RATE and DEPTH knobs, tone and output knobs, and the modulation switches.
+- **ENGINE:** the detail controls. Engines A–D, envelope, rate memories, filter tracking, feedback time and MIDI.
+
+The device remembers which page was open when you save the set.
 
 ### Trigger station · 🟥
 
 | Control | What it does |
 |---|---|
 | **FIRE** | Momentary trigger. Sound plays while held; MIDI-mapped pads follow press/release. |
-| **ON/OFF** | Latching trigger. Press once to start, again to stop. |
+| **ON** | Latching trigger. Press once to start, again to stop. |
 | **FLAM** | Two quick hits: first at 0–55 ms, second at 85–260 ms. |
 | **RETRIG** | Restarts the sweep or LFO without stopping the sound. |
 | **UP / OFF / DN** | Sets slide direction. UP rises into the note and falls on release; DN does the opposite. Amount comes from SLIDE. |
@@ -76,7 +84,7 @@ The device's **DLY>A / SPRG>B / FX>C** controls drive this track's own Send A/B/
 | **PRESET** | 10 factory starting points. Preset changes leave ON, KEY, VEL and sends untouched. |
 | **OCT** | −1 / 0 / +1 / +2 octaves. |
 
-### Main controls · 🟨
+### PERFORM page · 🟨
 
 | Control | Range | Character |
 |---|---:|---|
@@ -86,17 +94,20 @@ The device's **DLY>A / SPRG>B / FX>C** controls drive this track's own Send A/B/
 | DEPTH | 0–48 st | Pitch movement in semitones |
 | WOBBLE | 0–100% | Analogue-style drift and flutter |
 | WAVE | 0–3 | Continuous sine → triangle → saw → pulse morph |
-| MIX | 0–100% | Equal-power blend: tone engines A+C ↔ noise engine B |
+| NOISE MIX | 0–100% | Equal-power blend: tone engines A+C ↔ noise engine B |
 | FILTER | 40 Hz–18 kHz | Main resonant filter cutoff |
 | RESO | 0–100% | Filter resonance |
-| DRIVE | 0–100% | Soft saturation; HARD switches to hard clipping |
+| DRIVE | 0–100% | Saturation, 2× oversampled with anti-aliasing. HARD (ENGINE page) switches to hard clipping |
 | FEEDBK | 0–100% | Bounded filter regeneration |
-| FB TIME | 1–60 ms | Feedback delay time |
 | LEVEL | −70…+6 dB | Output level |
 
-Filter mode is selected with **F MODE**: low-pass, band-pass or high-pass.
+Also on this page: **SHAPE**, **SYNC**, **DIV**, the **KNOB / R1 / R2 / R3** rate selector and **RETRIG LFO**.
 
-### Sound engines · 🟩
+### ENGINE page · 🟩
+
+Filter mode is selected with **F MODE** (LP, BP or HP), next to FILTER **TRACK**. **TIME** sets the feedback delay (1–60 ms), with the **HARD** clipping switch beside it.
+
+### Sound engines
 
 | Engine | Controls and behaviour |
 |---|---|
@@ -108,8 +119,8 @@ Filter mode is selected with **F MODE**: low-pass, band-pass or high-pass.
 ### Modulation & control
 
 - **SHAPE:** Sine, Triangle, Ramp Up, Ramp Down, Square, Spin-Up, Bounce and S&H.
-- **SYNC + DIV:** host-tempo divisions from 1/32 to 4 bars.
-- **RTRG:** restart the LFO on each trigger in Auto mode.
+- **SYNC + DIV:** host-tempo divisions from 1/32 to 4 bars. While Live's transport plays, Auto Sweep, Random and Rhythmic lock their phase to the song position, so sweeps and chops land on the beat. With the transport stopped they free-run at the tempo rate.
+- **RETRIG LFO:** restart the LFO on each trigger in Auto mode (ignored while bar-locked).
 - **SLIDE:** pitch-slide amount.
 - **ATK / REL:** attack to approximately 95%; release to −60 dB.
 - **RATE 1 / 2 / 3:** three speed memories, selected with KNOB / R1 / R2 / R3, like the rate pots on a hardware siren.
@@ -125,13 +136,13 @@ Filter mode is selected with **F MODE**: low-pass, band-pass or high-pass.
 | **Auto Sweep** | LFO runs at RATE. It restarts on each trigger when RTRG is enabled; otherwise it free-runs. |
 | **One-Shot** | One LFO cycle per trigger, then holds. Ramp Up with positive SWEEP rises; negative SWEEP falls. |
 | **Random** | Glides to a new random pitch each cycle. |
-| **Rhythmic** | LFO chops the sound and each chop restarts the sweep. Use SYNC for tempo-related patterns. |
+| **Rhythmic** | LFO chops the sound and each chop restarts the sweep. With SYNC on and the transport playing, chops sit exactly on the grid. |
 | **Drone** | Always sounding. Triggers are ignored; change mode to stop. |
 
 ### MIDI behaviour
 
-- Monophonic; last note wins.
-- A note-off releases the voice only when it matches the currently sounding note.
+- Monophonic; last note wins, and each new note retriggers.
+- **Held-note fallback:** release the sounding note while older keys are still down, and the siren glides back to the most recent held note without retriggering. It stops only when every key is up.
 - Every control is a Live parameter: automatable, MIDI/Key-mappable and saved with the Live set.
 
 ---
@@ -149,8 +160,13 @@ Filter mode is selected with **F MODE**: low-pass, band-pass or high-pass.
 | Output protection (≤ −0.3 dBFS) | ✅ | ✅ | ⬜ | ⬜ |
 | Parameter smoothing / automation stress | ✅ | ✅ | ⬜ | ⬜ |
 | Tempo-sync arithmetic | ✅ | ✅ | ⬜ | ⬜ |
+| Bar-locked phase (v0.2.0) | ✅ | ✅ sample-accurate, 4 rates × 2 tempos | ⬜ | ⬜ |
+| 2× oversampled drive + ADAA (v0.2.0) | ✅ | ✅ aliases −14 dB vs v0.1.0 (worst case) | ⬜ | ⬜ |
+| Preset loudness matched (v0.2.0) | ✅ | ✅ −16 LUFS ± 0.2 | ⬜ | ⬜ |
+| Held-note fallback (v0.2.0) | ✅ | ✅ event-level wiring sim, 8 cases | ⬜ | ⬜ |
+| Two-page panel switching (v0.2.0) | ✅ | ⬜ | ⬜ | ⬜ |
 | 44.1 / 48 / 88.2 / 96 kHz reference tests | ✅ | ✅ | ⬜ | ⬜ |
-| Device loads and plays in Live 12 | ✅ | — | ✅* | ⬜ |
+| Device loads and plays in Live 12 | ✅ | — | ✅* v0.1.0 only | ⬜ |
 | MIDI, FIRE, FLAM, RETRIG and momentary button | ✅ | ⬜ | ⬜ | ⬜ |
 | Track sends and tempo observation | ✅ | ⬜ | ⬜ | ⬜ |
 | Presets rendered and spectrogram-checked | ✅ | ✅ | ⬜ | ⬜ |
@@ -162,21 +178,24 @@ Filter mode is selected with **F MODE**: low-pass, band-pass or high-pass.
 
 `sim/genexpr_sim.js` translates the exact GenExpr source embedded in the device into JavaScript and runs it sample by sample. It tests the algorithm; it does **not** test the gen~ compiler, Max or Ableton Live.
 
-The reference-model report records **93 passing checks**:
+`sim/maxgraph_midi_test.py` runs note sequences through the generated patch's MIDI wiring, using the documented behaviour of each Max object. It checks the wiring, not Max itself.
 
-`validation/reference_model_test_report.txt`
+| Report | Result |
+|---|---|
+| `validation/reference_model_test_report.txt` | 104 checks passing |
+| `validation/midi_note_stack_test_report.txt` | 8 checks passing |
+| `validation/preset_loudness.txt` | all presets −16 LUFS ± 0.2 |
 
 ## KNOWN LIMITATIONS
 
-1. **Live QA is incomplete.** Individual controls, sends, presets, persistence and CPU have not yet been verified in Live. The .amxd is generated by a script rather than saved by Live; use the fallback installation route if a Live version rejects it.
-2. **No oversampling.** Heavy DRIVE/HARD at high pitch aliases. A 2× oversampled drive stage is planned for Stage C.
-3. **Tempo sync sets rate, not phase.** Sweeps follow the host-tempo division but are not aligned to the bar line. Retrigger on the beat for locked phrasing.
-4. **Monophonic last-note priority.** Releasing the sounding note while an older note remains held does not return to that older note.
+1. **v0.2.0 has not been loaded in Live yet.** Individual controls, sends, presets, persistence and CPU have not been verified in Live either. The .amxd is generated by a script rather than saved by Live; use the fallback installation route if a Live version rejects it.
+2. **Page switching is untested in Live.** It uses `thispatcher` scripting to show and hide controls. If the ENGINE page doesn't appear, open the device in Max and check the Max console.
+3. **Bar-length divisions assume 4/4.** "1 bar", "2 bars" and "4 bars" are 4, 8 and 16 beats.
+4. **Drive latency.** The oversampled drive delays the main signal by 23 samples (about 0.5 ms at 48 kHz) relative to the sub engine. This is inaudible on a siren, but it's not reported to Live.
 5. **Sends take over Send A/B/C.** While loaded, the device controls those Live send knobs. Three return tracks are required for all sends.
 6. **FIRE mouse/MIDI interaction.** If MIDI-mapped FIRE is held and the mouse clicks FIRE, the mouse release ends the sound.
-7. **Preset loudness is not matched.** Current RMS ranges from approximately −9 dBFS (sub) to −21 dBFS (Scientist/drone).
-8. **Rate memories are not smoothed.** Switching R1–R3 changes LFO speed instantly, but does not click.
-9. **UI colour attributes need host confirmation.** The red/gold/green palette is fixed per Live object and does not follow Live's theme. Some Max colour attribute names were selected from memory; unsupported names may be ignored and logged by Max. The panel mock-up is generated artwork, not a screenshot of the running device.
+7. **Rate memories are not smoothed.** Switching R1–R3 changes LFO speed instantly, but does not click.
+8. **UI attributes need host confirmation.** Colours are fixed per object and don't follow Live's theme. Some Max attribute names (panel gradient, button rounding, some dial colours) are from memory; Max ignores and logs any it doesn't recognise. The panel mock-ups are generated artwork, not screenshots of the running device.
 
 ## DESIGN REFERENCES
 
@@ -201,8 +220,9 @@ Echolivity Dub Siren.maxpat   Plain Max JSON fallback
 source/dub_siren.genexpr      DSP core embedded in gen~
 source/make_device.py         Device generator: UI, routing and presets
 source/presets.json           Factory presets
-source/sim/                   Reference-model simulator and tests
-validation/                   Test report, preset spectrograms, panel mock-up
+source/render_panel_mockup.py Panel mock-up renderer (both pages)
+source/sim/                   Reference-model simulator, DSP tests, loudness meter, MIDI wiring test
+validation/                   Test reports, preset loudness, spectrograms, panel mock-ups
 audio_previews/               Dry 48 kHz reference-model preset renders
 QA_CHECKLIST.md               In-Live QA plan for QA and the Dub Organiser
 ```
@@ -212,6 +232,8 @@ QA_CHECKLIST.md               In-Live QA plan for QA and the Dub Organiser
 ```bash
 python3 source/make_device.py source/dub_siren.genexpr source/presets.json .
 node source/sim/run_tests.js source/dub_siren.genexpr source/presets.json validation
+python3 source/sim/maxgraph_midi_test.py "Echolivity Dub Siren.maxpat"
+python3 source/render_panel_mockup.py "Echolivity Dub Siren.maxpat" validation/panel_perform.png 1
 ```
 
 ---

@@ -227,6 +227,79 @@ log('## T10 Relative cost of the reference model (JavaScript, not gen~)');
   log(`INFO  10 s of audio rendered in ${ms.toFixed(0)} ms (${(ms / 100).toFixed(2)} % of real time, single JS thread). gen~ compiles to native code; real CPU must be measured in Live.`);
 }
 log('');
+// ---- T11 aliasing of the drive stage (v0.1.0 vs current) ---------------
+log('## T11 Drive aliasing: 3520 Hz sine, DRIVE 100, HARD on, 48 kHz. Energy off the harmonic series (aliases) relative to total');
+function aliasDb(gpath) {
+  const sr = 48000, f0 = 3520;
+  const v = makeVoice(gpath, sr);
+  const p = { p_mode: 0, p_sweep: 0, p_wobble: 0, p_wave: 0, p_pitch: f0, p_drive: 100, p_dist: 1, p_cutoff: 18000, p_res: 0, p_latch: 1, p_level: -6 };
+  for (const [k, x] of Object.entries(p)) v.set(k, x);
+  const N = 65536; const skip = sr; const x = new Float64Array(N);
+  for (let i = 0; i < skip; i++) v.tick();
+  for (let i = 0; i < N; i++) x[i] = v.tick();
+  // Blackman-Harris window + naive DFT power via real FFT (radix-2)
+  const re = new Float64Array(N), im = new Float64Array(N);
+  for (let i = 0; i < N; i++) { const t = 2 * Math.PI * i / (N - 1); re[i] = x[i] * (0.35875 - 0.48829 * Math.cos(t) + 0.14128 * Math.cos(2 * t) - 0.01168 * Math.cos(3 * t)); }
+  for (let i = 1, j = 0; i < N; i++) { let b = N >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; } }
+  for (let len = 2; len <= N; len <<= 1) { const a = -2 * Math.PI / len; for (let i = 0; i < N; i += len) for (let k = 0; k < len / 2; k++) { const c = Math.cos(a * k), s = Math.sin(a * k); const ur = re[i + k], ui = im[i + k]; const vr = re[i + k + len / 2] * c - im[i + k + len / 2] * s, vi = re[i + k + len / 2] * s + im[i + k + len / 2] * c; re[i + k] = ur + vr; im[i + k] = ui + vi; re[i + k + len / 2] = ur - vr; im[i + k + len / 2] = ui - vi; } }
+  let harm = 0, alias = 0; const bin = sr / N;
+  for (let k = Math.ceil(30 / bin); k < N / 2; k++) {
+    const f = k * bin, pw = re[k] * re[k] + im[k] * im[k];
+    const h = Math.round(f / f0); const near = h >= 1 && Math.abs(f - h * f0) < 6 * bin;
+    if (near) harm += pw; else alias += pw;
+  }
+  return 10 * Math.log10(alias / (harm + alias));
+}
+{
+  const old = process.env.OLD_GEN;
+  const now = aliasDb(genPath);
+  if (old) {
+    const before = aliasDb(old);
+    check(now < before - 10, `alias energy: v0.1.0 ${before.toFixed(1)} dB, current ${now.toFixed(1)} dB (improvement ${(before - now).toFixed(1)} dB; pass if > 10 dB)`);
+  } else log(`INFO  alias energy current ${now.toFixed(1)} dB (set OLD_GEN to compare)`);
+}
+log('');
+
+// ---- T12 drive stage gain / transparency at low drive -------------------
+log('## T12 Oversampled drive is transparent at DRIVE 0 (1 kHz sine level vs DRIVE path bypass expectation)');
+{
+  const sr = 48000; const v = voiceWith(sr, { p_mode: 0, p_sweep: 0, p_wobble: 0, p_wave: 0, p_pitch: 1000, p_drive: 0, p_cutoff: 18000, p_res: 0, p_latch: 1, p_level: 0 });
+  const x = render(v, sr, 1.5);
+  const s1 = stats(x, sr, Math.round(1.5 * sr));
+  // expected: pre = 0.6 * tone (A level 100); filter LP open ~ unity; tanh(x)~x for |x|<=0.6 -> rms ~ tanh-shaped 0.6 peak
+  check(Math.abs(s1.peak - Math.tanh(0.6)) < 0.03, `1 kHz peak ${s1.peak.toFixed(4)} (expected ~${Math.tanh(0.6).toFixed(4)} = tanh(0.6))`);
+}
+log('');
+
+// ---- T13 bar-locked sync -------------------------------------------------
+log('## T13 Bar lock: Rhythmic mode, SYNC 1/8, transport playing from beat 7.3, plugsync~ position updated every 64 samples and one block stale');
+for (const sr of RATES) {
+  for (const bpm of [90, 174]) {
+    const v = voiceWith(sr, { p_mode: 4, p_sync: 1, p_div: 4, p_bpm: bpm, p_latch: 1, p_play: 1 });
+    const bps = bpm / 60; let beat = 7.3; let maxErr = 0; let prevG = 0; const edges = [];
+    let staleBeats = beat;
+    for (let i = 0; i < sr * 4; i++) {
+      if (i % 64 === 0) { v.set('p_beats', staleBeats); staleBeats = beat; }
+      v.setIn(0, beat - Math.floor(beat));
+      v.tick();
+      const expect = (beat / 0.5) - Math.floor(beat / 0.5);
+      let d = Math.abs(v.get('nph') - expect); d = Math.min(d, 1 - d); maxErr = Math.max(maxErr, d);
+      const g = v.get('geff'); if (g > 0.5 && prevG < 0.5) edges.push(beat); prevG = g;
+      beat += bps / sr;
+    }
+    const offGrid = Math.max(...edges.map((b) => Math.abs(b * 2 - Math.round(b * 2)) / 2));
+    check(maxErr < 1e-6 && offGrid < 2 * bps / sr, `${sr} Hz ${bpm} BPM: max phase error ${maxErr.toExponential(1)} cycles; ${edges.length} chops, worst onset ${(offGrid / bps * 1000).toFixed(3)} ms from the 1/8 grid`);
+  }
+}
+{
+  const sr = 48000; const v = voiceWith(sr, { p_mode: 4, p_sync: 1, p_div: 4, p_bpm: 120, p_latch: 1, p_play: 0, p_beats: 13.7 });
+  const on = []; let prev = 0;
+  for (let i = 0; i < sr * 2; i++) { v.setIn(0, 0); v.tick(); const g = v.get('geff'); if (g > 0.5 && prev < 0.5) on.push(i); prev = g; }
+  const per = (on[on.length - 1] - on[1]) / (on.length - 2) / sr;
+  check(Math.abs(per - 0.25) < 1e-3, `transport stopped: free-runs at tempo rate, period ${per.toFixed(5)} s (expected 0.25000)`);
+}
+log('');
+
 log(`SUMMARY: ${failures === 0 ? 'all checks passed' : failures + ' check(s) failed'}`);
 fs.writeFileSync(path.join(outDir, 'reference_model_test_report.txt'), report.join('\n') + '\n');
 process.exit(failures ? 1 : 0);

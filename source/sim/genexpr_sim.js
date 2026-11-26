@@ -51,24 +51,24 @@ function transpile(src) {
     return m[0] + (loc.length ? ` var ${loc.join(', ')};` : '') + f.slice(m[0].length);
   }).join('\n');
   const hist = decl.map((d) => d.match(/var (\w+)/)[1]);
-  const mainLocals = assigned(body).filter((x) => !hist.includes(x) && !(x in params) && x !== 'out1' && x !== 'out2');
+  const mainLocals = assigned(body).filter((x) => !hist.includes(x) && !(x in params) && !['out1', 'out2', 'in1', 'in2'].includes(x));
   const all = [...hist, ...Object.keys(params), ...mainLocals, 'out1', 'out2'];
   let code = '(function(samplerate){\n';
   code += fout + '\n';
   for (const n of dcs) code += `var __dc${n}x=0,__dc${n}y=0; function dcblock_${n}(x){var y=x-__dc${n}x+0.9997*__dc${n}y; __dc${n}x=x; __dc${n}y=y; return y;}\n`;
   code += decl.join('\n') + '\n';
   for (const [n, p] of Object.entries(params)) code += `var ${n} = ${p.def};\n`;
-  code += `var out1 = 0, out2 = 0;\n`;
+  code += `var out1 = 0, out2 = 0, in1 = 0, in2 = 0;\n`;
   if (mainLocals.length) code += `var ${mainLocals.join(', ')};\n`;
   code += `function __tick() {\n${body}\n return out1; }\n`;
-  code += `return { tick: __tick, set: function(n, v){ switch(n){ ${Object.keys(params).map((n) => `case '${n}': ${n} = v; break;`).join(' ')} } }, get: function(n){ switch(n){ ${all.map((n) => `case '${n}': return ${n};`).join(' ')} } } };\n})`;
+  code += `return { setIn: function(a, b){ in1 = a; in2 = b; }, tick: __tick, set: function(n, v){ switch(n){ ${Object.keys(params).map((n) => `case '${n}': ${n} = v; break;`).join(' ')} } }, get: function(n){ switch(n){ ${all.map((n) => `case '${n}': return ${n};`).join(' ')} } } };\n})`;
   return { code, params, dcs };
 }
 
 const prelude = `
 var pi = Math.PI, twopi = 2*Math.PI;
 function sin(x){return Math.sin(x)} function cos(x){return Math.cos(x)} function tan(x){return Math.tan(x)}
-function exp(x){return Math.exp(x)} function pow(a,b){return Math.pow(a,b)} function abs(x){return Math.abs(x)}
+function exp(x){return Math.exp(x)} function log(x){return Math.log(x)} function pow(a,b){return Math.pow(a,b)} function abs(x){return Math.abs(x)}
 function floor(x){return Math.floor(x)} function sqrt(x){return Math.sqrt(x)} function tanh(x){return Math.tanh(x)}
 function min(a,b){return Math.min(a,b)} function max(a,b){return Math.max(a,b)} function sign(x){return x>0?1:(x<0?-1:0)}
 function clamp(x,a,b){return Math.min(Math.max(x,a),b)} function mix(a,b,t){return a+(b-a)*t}
@@ -100,6 +100,7 @@ function makeVoice(genPath, sr) {
       inst.set(name, Math.min(Math.max(+v, p.min), p.max));
     },
     get(name) { return inst.get(name); },
+    setIn(a, b) { inst.setIn(a, b); },
     tick() { return inst.tick(); },
   };
 }

@@ -1,0 +1,11 @@
+## T14 MIDI note stack (event-level simulation of the generated patch wiring)
+PASS  single note on/off: gate 0, note 60, retriggers 1
+PASS  legato A->B, release A first: B keeps sounding: gate 1, note 64, retriggers 2
+PASS  legato A->B, release B: falls back to A, no retrigger: gate 1, note 60, retriggers 2
+PASS  three held, release top two in turn: back to first: gate 1, note 60, retriggers 3
+PASS  release all in any order: silence: gate 0, note 67, retriggers 3
+PASS  same key twice then one release: gate 0, note 60, retriggers 2
+PASS  note-off for a key never pressed is ignored: gate 1, note 60, retriggers 1
+PASS  trill 100 times then release both: silence: gate 0, note 60, retriggers 101
+INFO  held-note list after last case: [-1] (expected [-1])
+SUMMARY: all checks passed

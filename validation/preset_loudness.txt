@@ -1,0 +1,12 @@
+Preset loudness (K-weighted per ITU BS.1770, 48 kHz, ungated, mono, measured 0.75-4 s while sounding)
+Target -16.0
+Classic Tubby Siren       -16.0  peak  -11.6 dBFS
+Scientist Rising Siren    -16.0  peak  -14.0 dBFS
+Falling Warning           -16.0  peak  -11.9 dBFS
+Deep Sub Siren            -16.0  peak   -9.5 dBFS
+Square Wave Alarm         -16.0  peak  -16.2 dBFS
+Dub Noise Sweep           -16.0  peak   -8.4 dBFS
+Twin Oscillator           -16.0  peak  -10.5 dBFS
+Unstable Analog           -15.8  peak  -13.5 dBFS
+Rhythmic Siren            -16.0  peak  -12.5 dBFS
+Atmospheric Dub Drone     -16.0  peak   -6.6 dBFS

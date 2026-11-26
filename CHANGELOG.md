@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0 — 2026-11-27 (Stage B)
+- **New panel:** sound-system hardware faceplate with a big FIRE button and large PITCH, SWEEP, RATE and DEPTH knobs. Rasta colours are now accents only (badge stripe, LEDs, sends).
+- **Two pages:** PERFORM holds the hands-on controls, ENGINE holds the engine and modulation detail. The trigger station and sends are always visible.
+- **Oversampled drive:** 2x oversampling (47-tap half-band FIR) plus first-order antiderivative anti-aliasing. Worst-case aliasing is 14 dB lower.
+- **Bar-locked sync:** with SYNC on and Live's transport playing, Auto Sweep, Random and Rhythmic follow the song position (plugphasor~ + plugsync~), sample-accurate.
+- **Loudness-matched presets:** all 10 sit at -16 LUFS (K-weighted). Scientist Rising Siren gets its grittier drive back.
+- **Held-note fallback:** releasing the sounding note glides back to the most recent held key without retriggering.
+- **Output:** DC blocker after the output limiter.
+- **Tests:** 104 DSP reference-model checks, 8 MIDI wiring checks, a loudness report and a mock-up renderer for both pages.
+
 ## 0.1.0 — 2026-11-14 (Stage A prototype)
 - gen~ DSP core with four engines:
   - A: classic morphing oscillator

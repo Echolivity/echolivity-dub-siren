@@ -1,7 +1,8 @@
 // =====================================================================
-// ECHOLIVITY DUB SIREN  -  gen~ DSP core  v0.1.0 (Stage A prototype)
+// ECHOLIVITY DUB SIREN  -  gen~ DSP core  v0.2.0 (Stage B)
 // ---------------------------------------------------------------------
 // All parameters arrive as messages "p_<name> <value>" on gen~ inlet 1.
+// Signal inlet 2: plugphasor~ (host beat ramp) for bar-locked sync.
 // Mono voice, duplicated to out1/out2.
 // Signal flow:
 //   [A classic osc] [C dual osc] -> tone --\
@@ -81,6 +82,33 @@ lshape(ls_ph, ls_shp, ls_rnd) {
 	return ls_u;
 }
 
+// Drive transfer curve: soft (tanh) <-> hard clip, blended by HARD
+fshape(fs_x, fs_hd) {
+	return mix(tanh(fs_x), clamp(fs_x * 1.4, -0.85, 0.85) * 1.15, fs_hd);
+}
+
+// Antiderivative of fshape (for first-order antiderivative anti-aliasing)
+Fshape(fF_x, fF_hd) {
+	fF_ax = abs(fF_x);
+	fF_lc = fF_ax + log(1 + exp(-2 * fF_ax)) - 0.6931471805599453;
+	fF_c0 = 0.6071428571428571;
+	fF_gh = fF_ax <= fF_c0 ? 0.805 * fF_x * fF_x : 0.29673469387755103 + 0.9775 * (fF_ax - fF_c0);
+	return mix(fF_lc, fF_gh, fF_hd);
+}
+
+// ADAA1: average of the curve between two consecutive (oversampled) inputs
+adaa(ad_x0, ad_x1, ad_hd) {
+	ad_d = ad_x1 - ad_x0;
+	ad_r = 0;
+	if (abs(ad_d) < 0.00001) {
+		ad_r = fshape(0.5 * (ad_x0 + ad_x1), ad_hd);
+	}
+	else {
+		ad_r = (Fshape(ad_x1, ad_hd) - Fshape(ad_x0, ad_hd)) / ad_d;
+	}
+	return ad_r;
+}
+
 // ---------- parameters ------------------------------------------------
 Param p_pitch(700, min=30, max=4000);
 Param p_sweep(60, min=-100, max=100);
@@ -136,6 +164,8 @@ Param p_bgate(0, min=0, max=1);
 Param p_fgate(0, min=0, max=1);
 Param p_trig(0);
 Param p_bpm(120, min=20, max=999);
+Param p_beats(0);
+Param p_play(0, min=0, max=1);
 
 // ---------- state -----------------------------------------------------
 History h_base(81);
@@ -194,6 +224,65 @@ History h_n1(0);
 History h_n2(0);
 History h_ic1(0);
 History h_ic2(0);
+
+History h_dxp(0);
+History h_ux1(0);
+History h_ux2(0);
+History h_ux3(0);
+History h_ux4(0);
+History h_ux5(0);
+History h_ux6(0);
+History h_ux7(0);
+History h_ux8(0);
+History h_ux9(0);
+History h_ux10(0);
+History h_ux11(0);
+History h_ux12(0);
+History h_ux13(0);
+History h_ux14(0);
+History h_ux15(0);
+History h_ux16(0);
+History h_ux17(0);
+History h_ux18(0);
+History h_ux19(0);
+History h_ux20(0);
+History h_ux21(0);
+History h_ux22(0);
+History h_ux23(0);
+History h_va1(0);
+History h_va2(0);
+History h_va3(0);
+History h_va4(0);
+History h_va5(0);
+History h_va6(0);
+History h_va7(0);
+History h_va8(0);
+History h_va9(0);
+History h_va10(0);
+History h_va11(0);
+History h_vb1(0);
+History h_vb2(0);
+History h_vb3(0);
+History h_vb4(0);
+History h_vb5(0);
+History h_vb6(0);
+History h_vb7(0);
+History h_vb8(0);
+History h_vb9(0);
+History h_vb10(0);
+History h_vb11(0);
+History h_vb12(0);
+History h_vb13(0);
+History h_vb14(0);
+History h_vb15(0);
+History h_vb16(0);
+History h_vb17(0);
+History h_vb18(0);
+History h_vb19(0);
+History h_vb20(0);
+History h_vb21(0);
+History h_vb22(0);
+History h_vb23(0);
 
 Delay fbline(12000);
 
@@ -300,6 +389,19 @@ if (md == 2) {
 else if (nph >= 1) {
 	nph = nph - floor(nph);
 	wrapped = 1;
+}
+// Bar lock: with SYNC on and Live's transport running, Auto / Random /
+// Rhythmic take their phase from the song position instead of free-running.
+// in2 = plugphasor~ (sample-accurate beat fraction); p_beats = plugsync~
+// beat position (scheduler rate). Rounding (p_beats - fraction) recovers the
+// whole beat number even when p_beats lags by up to half a beat.
+bfrac = clamp(in2, 0, 1);
+beats = floor(p_beats - bfrac + 0.5) + bfrac;
+lockon = (p_sync > 0.5 && p_play > 0.5 && (md == 1 || md == 3 || md == 4)) ? 1 : 0;
+if (lockon > 0) {
+	lph = beats / divb;
+	nph = lph - floor(lph);
+	wrapped = nph < h_ph ? 1 : 0;
 }
 h_ph = nph;
 
@@ -463,14 +565,82 @@ fm = floor(p_fmode + 0.5);
 yf = fm == 0 ? fv2 : (fm == 1 ? fv1 : xin - fk * fv1 - fv2);
 yf = fixnan(yf);
 fbline.write(dcblock(yf));
+in1_unused = in1 * 0;
 
-// ---------- drive -----------------------------------------------------
+// ---------- drive, 2x oversampled -----------------------------------
+// First-order antiderivative anti-aliasing (ADAA) on the 2x stream.
+// Polyphase half-band FIR (47 taps, Kaiser beta 7.5, ~71 dB alias rejection
+// above 0.31*fs2). Latency 23 base samples (~0.5 ms at 48 kHz).
 dv = s_drive * 0.01;
 dg = 1 + dv * dv * 30;
-dx = yf * dg;
-dsoft = tanh(dx);
-dhard = clamp(dx * 1.4, -0.85, 0.85) * 1.15;
-dsig = mix(dsoft, dhard, s_dist) / (1 + dv * 0.8);
+hd = s_dist;
+dnorm = 1 / (1 + dv * 0.8);
+ux0 = yf;
+ua = -0.000103216435 * ux0 + 0.000578822824 * h_ux1 + -0.001718918357 * h_ux2 + 0.003983933695 * h_ux3 + -0.007993129516 * h_ux4 + 0.014566716368 * h_ux5 + -0.024843026606 * h_ux6 + 0.040615524079 * h_ux7 + -0.065348387260 * h_ux8 + 0.107763114726 * h_ux9 + -0.199922295153 * h_ux10 + 0.632420861635 * h_ux11 + 0.632420861635 * h_ux12 + -0.199922295153 * h_ux13 + 0.107763114726 * h_ux14 + -0.065348387260 * h_ux15 + 0.040615524079 * h_ux16 + -0.024843026606 * h_ux17 + 0.014566716368 * h_ux18 + -0.007993129516 * h_ux19 + 0.003983933695 * h_ux20 + -0.001718918357 * h_ux21 + 0.000578822824 * h_ux22 + -0.000103216435 * h_ux23;
+ub = h_ux11;
+dxa = ua * dg;
+dxb = ub * dg;
+va = adaa(h_dxp, dxa, hd);
+vb = adaa(dxa, dxb, hd);
+h_dxp = dxb;
+dsig = (0.5 * h_va11 + -0.000051608217 * vb + 0.000289411412 * h_vb1 + -0.000859459178 * h_vb2 + 0.001991966847 * h_vb3 + -0.003996564758 * h_vb4 + 0.007283358184 * h_vb5 + -0.012421513303 * h_vb6 + 0.020307762039 * h_vb7 + -0.032674193630 * h_vb8 + 0.053881557363 * h_vb9 + -0.099961147576 * h_vb10 + 0.316210430817 * h_vb11 + 0.316210430817 * h_vb12 + -0.099961147576 * h_vb13 + 0.053881557363 * h_vb14 + -0.032674193630 * h_vb15 + 0.020307762039 * h_vb16 + -0.012421513303 * h_vb17 + 0.007283358184 * h_vb18 + -0.003996564758 * h_vb19 + 0.001991966847 * h_vb20 + -0.000859459178 * h_vb21 + 0.000289411412 * h_vb22 + -0.000051608217 * h_vb23) * dnorm;
+h_ux23 = h_ux22;
+h_ux22 = h_ux21;
+h_ux21 = h_ux20;
+h_ux20 = h_ux19;
+h_ux19 = h_ux18;
+h_ux18 = h_ux17;
+h_ux17 = h_ux16;
+h_ux16 = h_ux15;
+h_ux15 = h_ux14;
+h_ux14 = h_ux13;
+h_ux13 = h_ux12;
+h_ux12 = h_ux11;
+h_ux11 = h_ux10;
+h_ux10 = h_ux9;
+h_ux9 = h_ux8;
+h_ux8 = h_ux7;
+h_ux7 = h_ux6;
+h_ux6 = h_ux5;
+h_ux5 = h_ux4;
+h_ux4 = h_ux3;
+h_ux3 = h_ux2;
+h_ux2 = h_ux1;
+h_ux1 = ux0;
+h_va11 = h_va10;
+h_va10 = h_va9;
+h_va9 = h_va8;
+h_va8 = h_va7;
+h_va7 = h_va6;
+h_va6 = h_va5;
+h_va5 = h_va4;
+h_va4 = h_va3;
+h_va3 = h_va2;
+h_va2 = h_va1;
+h_va1 = va;
+h_vb23 = h_vb22;
+h_vb22 = h_vb21;
+h_vb21 = h_vb20;
+h_vb20 = h_vb19;
+h_vb19 = h_vb18;
+h_vb18 = h_vb17;
+h_vb17 = h_vb16;
+h_vb16 = h_vb15;
+h_vb15 = h_vb14;
+h_vb14 = h_vb13;
+h_vb13 = h_vb12;
+h_vb12 = h_vb11;
+h_vb11 = h_vb10;
+h_vb10 = h_vb9;
+h_vb9 = h_vb8;
+h_vb8 = h_vb7;
+h_vb7 = h_vb6;
+h_vb6 = h_vb5;
+h_vb5 = h_vb4;
+h_vb4 = h_vb3;
+h_vb3 = h_vb2;
+h_vb2 = h_vb1;
+h_vb1 = vb;
 
 // ---------- engine D: sub (joins after drive so the low end stays solid)
 doc = floor(p_doct + 0.5) + 1;
@@ -487,11 +657,13 @@ mixd = dsig + subo * s_dlvl * 0.01 * 0.7;
 dcb = dcblock(mixd);
 lv = s_level <= -69.5 ? 0 : dbtoa(s_level);
 o = dcb * envv * vs * lv;
-// output protection: transparent below -6 dBFS, soft knee to -0.3 dBFS ceiling
+// output protection: transparent below -6 dBFS, soft knee to -0.3 dBFS ceiling,
+// then a DC blocker (the knee can rectify asymmetric signals) and a hard safety clamp
 ao = abs(o);
 if (ao > 0.5) {
 	o = sign(o) * (0.5 + 0.466 * tanh((ao - 0.5) / 0.466));
 }
-o = fixnan(o);
+o = fixnan(dcblock(o));
+o = clamp(o, -0.966, 0.966);
 out1 = o;
 out2 = o;
