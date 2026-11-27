@@ -1,12 +1,16 @@
+![Echolivity Dub Siren](assets/dub-siren-banner.svg)
+
 <div align="center">
 
-# 🟥🟨🟩 ECHOLIVITY
+![Echolivity Tools](assets/echolivity-tools-mark.svg)
 
 # DUB SIREN
 
 ### A playable siren instrument for Ableton Live 12
 
 **CALL IT. BEND IT. SEND IT INTO THE ECHO.**
+
+[Instrument](#the-instrument) · [Install](#get-sounding) · [Panel](#performance-panel) · [Modes](#six-ways-to-play) · [Hear it](#hear-it) · [Validation](#validation-status) · [Limitations](#known-limitations)
 
 ![Ableton Live 12](https://img.shields.io/badge/Ableton-Live%2012-1f1f1f?style=for-the-badge&logo=abletonlive&logoColor=white)
 ![Max for Live](https://img.shields.io/badge/MAX-FOR%20LIVE-202020?style=for-the-badge)
@@ -35,6 +39,12 @@ This is not a one-shot sound effect or a preset player. **Echolivity Dub Siren i
 - **Tone shaping** — resonant filter, oversampled saturation, bounded feedback and wobble
 - **Dub routing** — control this track's A/B/C sends from the device
 - **Locks to the groove** — synced sweeps and rhythmic chops follow Live's bar line
+
+### Signal flow
+
+![Dub Siren signal flow](assets/dub-siren-signal-flow.svg)
+
+One monophonic voice, duplicated to both channels. The sub joins after the drive so the low end stays solid, and the output protection keeps peaks at or below −0.3 dBFS.
 
 ## GET SOUNDING
 
@@ -70,6 +80,15 @@ The faceplate has three blocks. The **trigger station** on the left and the **se
 - **ENGINE:** the detail controls. Engines A–D, envelope, rate memories, filter tracking, feedback time and MIDI.
 
 The device remembers which page was open when you save the set.
+
+<p align="center">
+  <img src="validation/panel_perform.png" alt="PERFORM page mock-up" width="100%"><br>
+  <sub><b>PERFORM</b> page</sub>
+</p>
+<p align="center">
+  <img src="validation/panel_engine.png" alt="ENGINE page mock-up" width="100%"><br>
+  <sub><b>ENGINE</b> page · both images are rendered from the patch's layout by <code>source/render_panel_mockup.py</code>, not screenshots from Live</sub>
+</p>
 
 ### Trigger station · 🟥
 
@@ -145,6 +164,28 @@ Filter mode is selected with **F MODE** (LP, BP or HP), next to FILTER **TRACK**
 - **Held-note fallback:** release the sounding note while older keys are still down, and the siren glides back to the most recent held note without retriggering. It stops only when every key is up.
 - Every control is a Live parameter: automatable, MIDI/Key-mappable and saved with the Live set.
 
+## HEAR IT
+
+The 10 factory presets, rendered dry at 48 kHz by the reference model (no delay or spring on the returns). Click a name, then use GitHub's **View raw** link to download or play it. These are offline renders of the DSP algorithm, not recordings from Live.
+
+| # | Preset |
+|:--:|---|
+| 01 | [Classic Tubby Siren](audio_previews/01_Classic_Tubby_Siren.wav) |
+| 02 | [Scientist Rising Siren](audio_previews/02_Scientist_Rising_Siren.wav) |
+| 03 | [Falling Warning](audio_previews/03_Falling_Warning.wav) |
+| 04 | [Deep Sub Siren](audio_previews/04_Deep_Sub_Siren.wav) |
+| 05 | [Square Wave Alarm](audio_previews/05_Square_Wave_Alarm.wav) |
+| 06 | [Dub Noise Sweep](audio_previews/06_Dub_Noise_Sweep.wav) |
+| 07 | [Twin Oscillator](audio_previews/07_Twin_Oscillator.wav) |
+| 08 | [Unstable Analog](audio_previews/08_Unstable_Analog.wav) |
+| 09 | [Rhythmic Siren](audio_previews/09_Rhythmic_Siren.wav) |
+| 10 | [Atmospheric Dub Drone](audio_previews/10_Atmospheric_Dub_Drone.wav) |
+
+<p align="center">
+  <img src="validation/preset_spectrograms.png" alt="Spectrograms of the 10 factory presets" width="640"><br>
+  <sub>Spectrograms of the same renders. All presets are loudness-matched to −16 LUFS ± 0.2.</sub>
+</p>
+
 ---
 
 ## VALIDATION STATUS
@@ -176,9 +217,9 @@ Filter mode is selected with **F MODE** (LP, BP or HP), next to FILTER **TRACK**
 
 ### What offline-verified means
 
-`sim/genexpr_sim.js` translates the exact GenExpr source embedded in the device into JavaScript and runs it sample by sample. It tests the algorithm; it does **not** test the gen~ compiler, Max or Ableton Live.
+`source/sim/genexpr_sim.js` translates the exact GenExpr source embedded in the device into JavaScript and runs it sample by sample. It tests the algorithm; it does **not** test the gen~ compiler, Max or Ableton Live.
 
-`sim/maxgraph_midi_test.py` runs note sequences through the generated patch's MIDI wiring, using the documented behaviour of each Max object. It checks the wiring, not Max itself.
+`source/sim/maxgraph_midi_test.py` runs note sequences through the generated patch's MIDI wiring, using the documented behaviour of each Max object. It checks the wiring, not Max itself.
 
 | Report | Result |
 |---|---|
@@ -225,6 +266,7 @@ source/sim/                   Reference-model simulator, DSP tests, loudness met
 validation/                   Test reports, preset loudness, spectrograms, panel mock-ups
 audio_previews/               Dry 48 kHz reference-model preset renders
 QA_CHECKLIST.md               In-Live QA plan for QA and the Dub Organiser
+assets/                       README banner, signal-flow diagram and Echolivity mark
 ```
 
 ### Rebuild
