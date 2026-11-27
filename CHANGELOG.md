@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 — 2026-11-27
+- **Latency compensated:** the oversampled drive delays the main voice by 22.75 samples. The sub engine and the envelope/velocity gain are now delayed by 23 samples to match, so the whole voice stays aligned, and the device reports 23 samples (about 0.5 ms at 48 kHz) to Live for delay compensation.
+- **Tests:** 108 DSP reference-model checks (new T-LAT: main path lag measured at every sample rate; sub and gain delays checked sample for sample). Audio previews re-rendered.
+
 ## 0.2.0 — 2026-11-27 (Stage B)
 - **New panel:** sound-system hardware faceplate with a big FIRE button and large PITCH, SWEEP, RATE and DEPTH knobs. Rasta colours are now accents only (badge stripe, LEDs, sends).
 - **Two pages:** PERFORM holds the hands-on controls, ENGINE holds the engine and modulation detail. The trigger station and sends are always visible.

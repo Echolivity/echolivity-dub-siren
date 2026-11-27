@@ -588,7 +588,7 @@ patcher = {
         "boxes": boxes,
         "lines": lines,
         "dependency_cache": [],
-        "latency": 0,
+        "latency": 23,  # drive oversampling; sub and envelope are delayed to match (v0.2.1)
         "is_mpe": 0,
         "minimum_live_version": "12.0",
         "minimum_max_version": "",

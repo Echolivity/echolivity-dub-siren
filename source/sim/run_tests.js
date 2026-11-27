@@ -300,6 +300,37 @@ for (const sr of RATES) {
 }
 log('');
 
+// ---- T-LAT drive latency compensation (v0.2.1) -------------------------
+log('## T-LAT Drive latency compensation: sub and gain delayed to match the oversampled drive (23 samples reported to Live)');
+// fractional lag of y behind x, by cross-correlation peak + parabolic interpolation
+function lagOf(x, y, maxLag) {
+  let best = -1, bi = 0; const c = [];
+  for (let L = 0; L <= maxLag; L++) {
+    let acc = 0; for (let i = maxLag; i < x.length; i++) acc += x[i - L] * y[i];
+    c.push(acc); if (acc > best) { best = acc; bi = L; }
+  }
+  if (bi === 0 || bi === maxLag) return bi;
+  const d = (c[bi - 1] - c[bi + 1]) / (2 * (c[bi - 1] - 2 * c[bi] + c[bi + 1]));
+  return bi + d;
+}
+for (const sr of RATES) {
+  const v = voiceWith(sr, { p_mode: 0, p_depth: 0, p_wobble: 0, p_drive: 0, p_alvl: 100, p_blvl: 0, p_clvl: 0, p_dlvl: 100, p_mix: 0, p_vel: 1 });
+  const n = Math.round(0.4 * sr), a0 = Math.round(0.1 * sr);
+  const yf = [], ds = [], sw = [], sd = [], gn = [], gd = [];
+  v.set('p_mgate', 1); v.set('p_trig', 1);
+  for (let i = 0; i < n; i++) {
+    v.tick();
+    if (i >= a0) { yf.push(v.get('yf')); ds.push(v.get('dsig')); sw.push(v.get('subw')); sd.push(v.get('subd')); }
+    if (i < 400) { gn.push(v.get('gnow')); gd.push(v.get('gdel')); }
+  }
+  const dMain = lagOf(yf, ds, 60);
+  let sErr = 0; for (let i = 23; i < sw.length; i++) sErr = Math.max(sErr, Math.abs(sd[i] - sw[i - 23]));
+  let gErr = 0; for (let i = 23; i < gn.length; i++) gErr = Math.max(gErr, Math.abs(gd[i] - gn[i - 23]));
+  check(Math.abs(dMain - 23) < 0.5 && sErr < 1e-12 && gErr < 1e-12,
+    `${sr} Hz: main path lag ${dMain.toFixed(2)} samples; sub and envelope gain delayed exactly 23 (max errors ${sErr.toExponential(1)}, ${gErr.toExponential(1)})`);
+}
+log('');
+
 log(`SUMMARY: ${failures === 0 ? 'all checks passed' : failures + ' check(s) failed'}`);
 fs.writeFileSync(path.join(outDir, 'reference_model_test_report.txt'), report.join('\n') + '\n');
 process.exit(failures ? 1 : 0);

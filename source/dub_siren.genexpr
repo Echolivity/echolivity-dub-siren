@@ -1,5 +1,5 @@
 // =====================================================================
-// ECHOLIVITY DUB SIREN  -  gen~ DSP core  v0.2.0 (Stage B)
+// ECHOLIVITY DUB SIREN  -  gen~ DSP core  v0.2.1 (Stage B)
 // ---------------------------------------------------------------------
 // All parameters arrive as messages "p_<name> <value>" on gen~ inlet 1.
 // Signal inlet 2: plugphasor~ (host beat ramp) for bar-locked sync.
@@ -284,6 +284,11 @@ History h_vb21(0);
 History h_vb22(0);
 History h_vb23(0);
 
+// Drive latency compensation (v0.2.1): the 2x oversampled drive delays the main
+// voice by 22.75 samples. The sub and the envelope/velocity gain are delayed by 23
+// so the whole voice stays aligned; the device reports 23 samples to Live.
+Delay sub_d(32);
+Delay gain_d(32);
 Delay fbline(12000);
 
 // ---------- smoothing coefficients ------------------------------------
@@ -570,7 +575,7 @@ in1_unused = in1 * 0;
 // ---------- drive, 2x oversampled -----------------------------------
 // First-order antiderivative anti-aliasing (ADAA) on the 2x stream.
 // Polyphase half-band FIR (47 taps, Kaiser beta 7.5, ~71 dB alias rejection
-// above 0.31*fs2). Latency 23 base samples (~0.5 ms at 48 kHz).
+// above 0.31*fs2). Latency 22.75 base samples (~0.5 ms at 48 kHz), compensated below.
 dv = s_drive * 0.01;
 dg = 1 + dv * dv * 30;
 hd = s_dist;
@@ -651,12 +656,18 @@ h_psb = psb;
 sbs = sin(twopi * psb);
 sdv = 1 + s_dsat * 0.05;
 subo = tanh(sbs * sdv) / tanh(sdv);
-mixd = dsig + subo * s_dlvl * 0.01 * 0.7;
+subw = subo * s_dlvl * 0.01 * 0.7;
+subd = sub_d.read(23);
+sub_d.write(subw);
+mixd = dsig + subd;
 
 // ---------- output ----------------------------------------------------
 dcb = dcblock(mixd);
 lv = s_level <= -69.5 ? 0 : dbtoa(s_level);
-o = dcb * envv * vs * lv;
+gnow = envv * vs;
+gdel = gain_d.read(23);
+gain_d.write(gnow);
+o = dcb * gdel * lv;
 // output protection: transparent below -6 dBFS, soft knee to -0.3 dBFS ceiling,
 // then a DC blocker (the knee can rectify asymmetric signals) and a hard safety clamp
 ao = abs(o);
