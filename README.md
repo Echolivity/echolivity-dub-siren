@@ -1,33 +1,69 @@
-![Echolivity Dub Siren](assets/dub-siren-banner.svg)
-
 <div align="center">
 
-![Echolivity Tools](assets/echolivity-tools-mark.svg)
+<img src="assets/dub-siren-banner.svg" alt="Echolivity Dub Siren — playable siren instrument for Ableton Live 12" width="100%">
 
-# DUB SIREN
+# Dub Siren
 
-### A playable siren instrument for Ableton Live 12
+**A playable siren instrument for Ableton Live 12.**
 
-**CALL IT. BEND IT. SEND IT INTO THE ECHO.**
+Trigger the call. Shape the pitch. Push it into the echo.
 
-[Instrument](#the-instrument) · [Install](#get-sounding) · [Panel](#performance-panel) · [Modes](#six-ways-to-play) · [Hear it](#hear-it) · [Validation](#validation-status) · [Limitations](#known-limitations)
+[**Get started**](#get-sounding) · [Performance panel](#performance-panel) · [Sound engines](#sound-engines) · [Hear the presets](#hear-it) · [Validation](#validation-status)
 
-![Ableton Live 12](https://img.shields.io/badge/Ableton-Live%2012-1f1f1f?style=for-the-badge&logo=abletonlive&logoColor=white)
-![Max for Live](https://img.shields.io/badge/MAX-FOR%20LIVE-202020?style=for-the-badge)
-![Stage B development](https://img.shields.io/badge/STAGE-B%20DEVELOPMENT-c49b32?style=for-the-badge)
-
-| 🟥 FIRE & DELAY SEND | 🟨 PITCH & SPRING SEND | 🟩 ON & FX SEND |
-|:---:|:---:|:---:|
-
-*A roots-minded performance instrument for siren calls, pitch dives, noise alarms, rhythmic chops and deep drones.*
+![Ableton Live 12](https://img.shields.io/badge/Ableton-Live%2012-1f1f1f?style=flat-square&logo=abletonlive&logoColor=white)
+![Max for Live](https://img.shields.io/badge/MAX-FOR%20LIVE-202020?style=flat-square)
+![Stage B development](https://img.shields.io/badge/DEVELOPMENT-STAGE%20B-c49b32?style=flat-square)
 
 </div>
 
----
-
-> **DEVELOPMENT BUILD · v0.2.0 (Stage B)**
+> **Development build · v0.2.0 (Stage B)**
 >
-> **v0.2.1 was owner-tested in Ableton Live 12 on 28 Nov 2026:** loading, notes and retrigger, FIRE, both panel pages and page recall, all six modes (including synced Rhythmic), timing against a drum clip, the three sends, all 10 presets, MIDI mapping and CPU all behave as intended. v0.2 adds a redesigned two-page panel, an oversampled drive, bar-locked tempo sync, loudness-matched presets and a held-note fallback. The DSP reference model passes 108 offline checks and the MIDI note-stack wiring passes 8 event-level checks. The full QA checklist, musical validation and independent verification are still pending. See [Validation](#validation-status).
+> **Owner-tested in Ableton Live 12 on 28 Nov 2026:** v0.2.1 loading, notes and retrigger, FIRE, both panel pages and page recall, all six modes (including synced Rhythmic), timing against a drum clip, the three sends, all 10 presets, MIDI mapping and CPU behave as intended. The DSP reference model passes 108 offline checks and MIDI note-stack wiring passes 8 event-level checks. The full QA checklist, musical validation and independent verification remain pending. See [Validation](#validation-status) for the distinction between device testing and offline checks.
+
+## What it does
+
+Dub Siren is a **performance instrument, not a one-shot sample or preset player**. Play it from a MIDI keyboard or pad, ride its pitch and modulation, shape the tone, then send it to your delays, spring reverbs and other effects.
+
+<table>
+<tr>
+<td width="25%" align="center">
+
+**4 sound engines**
+
+Classic oscillator, tracking noise, dual oscillator and sub
+
+</td>
+<td width="25%" align="center">
+
+**6 playing modes**
+
+Manual, Auto Sweep, One-Shot, Random, Rhythmic and Drone
+
+</td>
+<td width="25%" align="center">
+
+**Hands-on control**
+
+FIRE, FLAM, RETRIG, latch, slide, octave and two-page panel
+
+</td>
+<td width="25%" align="center">
+
+**Dub-ready routing**
+
+Three track sends, tempo sync, filter, drive and bounded feedback
+
+</td>
+</tr>
+</table>
+
+### The signal path
+
+![Dub Siren signal flow](assets/dub-siren-signal-flow.svg)
+
+One monophonic voice is duplicated to both channels. The sub joins after the drive to keep the low end solid, and output protection keeps peaks at or below −0.3 dBFS.
+
+---
 
 ## THE INSTRUMENT
 
